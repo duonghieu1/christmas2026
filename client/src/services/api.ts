@@ -1,6 +1,13 @@
 import type { AuthApiResponse } from '@our-little-christmas/shared';
 
-export const SERVER_URL = (process.env.EXPO_PUBLIC_SERVER_URL || 'http://localhost:3001').replace(/\/$/, '');
+const DEFAULT_SERVER_URL =
+  typeof window !== 'undefined' &&
+  window.location.hostname !== 'localhost' &&
+  window.location.hostname !== '127.0.0.1'
+    ? 'https://christmas2026server.onrender.com'
+    : 'http://localhost:3001';
+
+export const SERVER_URL = (process.env.EXPO_PUBLIC_SERVER_URL || DEFAULT_SERVER_URL).replace(/\/$/, '');
 
 const TOKEN_STORAGE_KEY = 'olc_session_token';
 
