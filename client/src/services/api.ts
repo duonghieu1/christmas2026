@@ -1,13 +1,15 @@
 import type { AuthApiResponse } from '@our-little-christmas/shared';
 
-const DEFAULT_SERVER_URL =
+const envServerUrl = (process.env.EXPO_PUBLIC_SERVER_URL || '').replace(/\/$/, '');
+const isRemoteHost =
   typeof window !== 'undefined' &&
   window.location.hostname !== 'localhost' &&
-  window.location.hostname !== '127.0.0.1'
-    ? 'https://christmas2026server.onrender.com'
-    : 'http://localhost:3001';
+  window.location.hostname !== '127.0.0.1';
 
-export const SERVER_URL = (process.env.EXPO_PUBLIC_SERVER_URL || DEFAULT_SERVER_URL).replace(/\/$/, '');
+export const SERVER_URL =
+  isRemoteHost && (!envServerUrl || envServerUrl.includes('localhost') || envServerUrl.includes('127.0.0.1'))
+    ? 'https://christmas2026server.onrender.com'
+    : envServerUrl || 'http://localhost:3001';
 
 const TOKEN_STORAGE_KEY = 'olc_session_token';
 
