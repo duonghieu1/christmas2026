@@ -1,0 +1,24 @@
+{
+  "name": "our-little-christmas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Our Little Christmas — Web 3D cozy multiplayer world for two",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w shared",
+    "build:server": "npm run build -w server",
+    "build:client": "npm run build:shared && npm run export:web -w client",
+    "build": "npm run build:shared && npm run build:server",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run web -w client",
+    "hash-passcode": "npm run hash-passcode -w server --",
+    "typecheck": "npm run build:shared && npm run typecheck -w server && npm run typecheck -w client"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

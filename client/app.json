@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Our Little Christmas",
+    "slug": "our-little-christmas",
+    "version": "0.1.0",
+    "orientation": "landscape",
+    "scheme": "our-little-christmas",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#16243E",
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Our Little Christmas",
+      "backgroundColor": "#16243E"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
