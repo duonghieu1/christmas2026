@@ -54,8 +54,17 @@ export default function GameScreen() {
         setMagicTreeOpen(false);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.code === 'Escape') {
+        setMagicTreeOpen(false);
+      }
+    };
     window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      window.removeEventListener('keydown', onKeyDown, true);
+    };
   }, [magicTreeOpen]);
 
   useEffect(() => {

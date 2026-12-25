@@ -742,7 +742,8 @@
         } else if (e.key === 'ArrowRight' && state === 'PHOTO') {
           selectedIndex = (selectedIndex + 1) % photoMeshes.length;
           updatePhotoCounter();
-        } else if (e.key === 'Escape') {
+        } else if (e.key === 'Escape' || e.code === 'Escape') {
+          e.preventDefault();
           if (state === 'PHOTO') {
             setMode('EXPLODE');
             scheduleReturnToTree();
@@ -750,7 +751,7 @@
             window.parent.postMessage({ type: 'magic-christmas:close' }, '*');
           }
         }
-      });
+      }, true);
       window.addEventListener('resize', () => {
         if (camera && renderer) {
           camera.aspect = window.innerWidth / window.innerHeight;
