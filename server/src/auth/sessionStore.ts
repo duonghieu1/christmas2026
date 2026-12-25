@@ -27,10 +27,12 @@ export class SessionStore {
     }
   }
 
-  createSession(characterId: CharacterId): ActiveSession | null {
+  createSession(characterId: CharacterId): ActiveSession {
     this.cleanupExpired();
-    if (this.tokenByCharacter.has(characterId)) {
-      return null;
+    const existingToken = this.tokenByCharacter.get(characterId);
+    if (existingToken) {
+      this.byToken.delete(existingToken);
+      this.tokenByCharacter.delete(characterId);
     }
 
     const token = randomUUID();

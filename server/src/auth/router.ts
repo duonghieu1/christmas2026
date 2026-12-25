@@ -47,16 +47,6 @@ export function createAuthRouter({
     }
 
     const session = sessionStore.createSession(characterId);
-    if (!session) {
-      const payload: AuthApiResponse = {
-        ok: false,
-        code: 'SESSION_ACTIVE',
-        message: 'Nhân vật này đang có một phiên hoạt động khác.',
-      };
-      res.status(409).json(payload);
-      return;
-    }
-
     rateLimiter.clear(clientIp);
     const payload: AuthApiResponse = {
       ok: true,
